@@ -1,5 +1,6 @@
 .table {
   width: 100%;
+  table-layout: fixed; /* column widths do not depend on the rows */
   border-collapse: collapse;
   text-align: left;
 }
@@ -7,4 +8,5 @@
 .table tr > * {
   border: 1px solid #99a1af;
   padding: 0.5rem;
+  overflow-wrap: break-word;
 }

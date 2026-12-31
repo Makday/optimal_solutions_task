@@ -1,0 +1,10 @@
+/* Appears only after 300 ms, so fast responses do not cause a flash. */
+.loading {
+  animation: appear 0s 300ms both;
+}
+
+@keyframes appear {
+  from {
+    visibility: hidden;
+  }
+}

@@ -3,6 +3,8 @@ import { useEffect, useState } from "react";
 import { getExpenses, type Expense } from "@/api/expenses";
 import { ExpenseTable } from "@/components/ExpenseTable";
 
+import styles from "./AccountExpenses.module.css";
+
 export function AccountExpenses({ accountId }: { accountId: number }) {
   const [expenses, setExpenses] = useState<Expense[] | null>(null); // null = still loading
   const [error, setError] = useState<string | null>(null);
@@ -18,7 +20,11 @@ export function AccountExpenses({ accountId }: { accountId: number }) {
   }, [accountId]);
 
   if (error) return <p role="alert">Could not load expenses: {error}</p>;
-  if (!expenses) return <p>Loading expenses...</p>;
-  if (expenses.length === 0) return <p>No expenses yet.</p>;
-  return <ExpenseTable expenses={expenses} />;
+  return (
+    <>
+      <ExpenseTable expenses={expenses ?? []} />
+      {!expenses && <p className={styles.loading}>Loading expenses...</p>}
+      {expenses?.length === 0 && <p>No expenses yet.</p>}
+    </>
+  );
 }
