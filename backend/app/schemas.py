@@ -24,7 +24,7 @@ class ExpenseWrite(BaseModel):
     date: dt.date
     vendor: Vendor
     amount: Amount
-    note: str | None = None
+    note: Annotated[str, StringConstraints(max_length=1000)] | None = None
 
 
 class ExpenseRead(BaseModel):
