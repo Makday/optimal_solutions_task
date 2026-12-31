@@ -2,7 +2,9 @@ import type { Expense } from "@/api/expenses";
 
 import styles from "./ExpenseTable.module.css";
 
-export function ExpenseTable({ expenses }: { expenses: Expense[] }) {
+type Props = { expenses: Expense[]; onDelete: (expense: Expense) => void };
+
+export function ExpenseTable({ expenses, onDelete }: Props) {
   return (
     <table className={styles.table}>
       <thead>
@@ -11,15 +13,26 @@ export function ExpenseTable({ expenses }: { expenses: Expense[] }) {
           <th>Vendor</th>
           <th>Amount</th>
           <th>Note</th>
+          <th>Actions</th>
         </tr>
       </thead>
       <tbody>
-        {expenses.map(({ id, date, vendor, amount, note }) => (
-          <tr key={id}>
-            <td>{date}</td>
-            <td>{vendor}</td>
-            <td>${amount}</td>
-            <td>{note}</td>
+        {expenses.map((expense) => (
+          <tr key={expense.id}>
+            <td>{expense.date}</td>
+            <td>{expense.vendor}</td>
+            <td>${expense.amount}</td>
+            <td>{expense.note}</td>
+            <td>
+              <button
+                type="button"
+                className="text-red-700 underline"
+                aria-label={`Delete ${expense.vendor}, ${expense.date}`}
+                onClick={() => onDelete(expense)}
+              >
+                Delete
+              </button>
+            </td>
           </tr>
         ))}
       </tbody>
