@@ -73,7 +73,6 @@ export function ExpenseForm({ accountId, onCreated }: Props) {
   }
 
   return (
-    // noValidate: we show our own messages next to the fields
     <form onSubmit={handleSubmit} noValidate className="space-y-3">
       <div className="grid gap-3 sm:grid-cols-4">
         {FIELDS.map(({ name, label, ...input }) => (
