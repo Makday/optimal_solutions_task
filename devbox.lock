@@ -1,0 +1,56 @@
+{
+  "lockfile_version": "1",
+  "packages": {
+    "github:NixOS/nixpkgs/nixpkgs-unstable": {
+      "last_modified": "2026-12-17T07:46:21Z",
+      "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575?lastModified=1797493581&narHash=sha256-HMxPvn%2BE8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A%3D"
+    },
+    "python@latest": {
+      "last_modified": "2026-12-29T14:48:51Z",
+      "plugin_version": "0.0.5",
+      "resolved": "github:NixOS/nixpkgs/6c59ec34264d197018d9025e28ee7dbfca99c74b#python315",
+      "source": "devbox-search",
+      "version": "3.15.3",
+      "systems": {
+        "aarch64-darwin": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/bgvmjk3l8494y1nq0wylz2br6sdlqrl6-python3-3.15.3",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/bgvmjk3l8494y1nq0wylz2br6sdlqrl6-python3-3.15.3"
+        },
+        "aarch64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/5hmn95sdxj114ilyhq79dv9aljl3c06r-python3-3.15.3",
+              "default": true
+            },
+            {
+              "name": "debug",
+              "path": "/nix/store/k3c801qnkdyvgc6nd249ww8l2jhgj87m-python3-3.15.3-debug"
+            }
+          ],
+          "store_path": "/nix/store/5hmn95sdxj114ilyhq79dv9aljl3c06r-python3-3.15.3"
+        },
+        "x86_64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/zrkyi8sbqcj61bfqqfij3xab7gsg71zm-python3-3.15.3",
+              "default": true
+            },
+            {
+              "name": "debug",
+              "path": "/nix/store/78gb9i6xx4m9xyi9rw21wnzhnkys7dfg-python3-3.15.3-debug"
+            }
+          ],
+          "store_path": "/nix/store/zrkyi8sbqcj61bfqqfij3xab7gsg71zm-python3-3.15.3"
+        }
+      }
+    }
+  }
+}
