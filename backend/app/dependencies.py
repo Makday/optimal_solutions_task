@@ -2,8 +2,12 @@ from typing import Annotated
 
 from fastapi import Depends, Header, HTTPException, status
 
+from app.database import DbSession
+from app.models import Account
+
 
 def get_current_account_id(
+    db: DbSession,
     x_account_id: Annotated[str | None, Header()] = None,
 ) -> int:
 
@@ -19,7 +23,9 @@ def get_current_account_id(
     except ValueError:
         raise unauthorized
 
-    # TODO: return 401 if the account does not exist in the database.
+    if db.get(Account, account_id) is None:
+        raise unauthorized
+
     return account_id
 
 
