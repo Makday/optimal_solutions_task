@@ -1,5 +1,6 @@
 import { useState, type SubmitEvent } from "react";
 
+import type { Account } from "@/api/accounts";
 import { ApiError } from "@/api/client";
 import { createExpense } from "@/api/expenses";
 
@@ -30,9 +31,9 @@ function validate({ date, vendor, amount }: Values): Errors {
   return errors;
 }
 
-type Props = { accountId: number; onCreated: () => void };
+type Props = { account: Account; onCreated: () => void };
 
-export function ExpenseForm({ accountId, onCreated }: Props) {
+export function ExpenseForm({ account, onCreated }: Props) {
   const [errors, setErrors] = useState<Errors>({}); // by field name
   const [formError, setFormError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
@@ -58,14 +59,14 @@ export function ExpenseForm({ accountId, onCreated }: Props) {
 
     setSaving(true);
     try {
-      await createExpense(accountId, { ...values, note: values.note || null });
+      await createExpense(account.id, { ...values, note: values.note || null });
       form.reset(); // only after success, so a failed request keeps the input
       onCreated();
     } catch (error) {
       const fieldErrors = error instanceof ApiError ? error.fieldErrors : {};
       setErrors(fieldErrors);
       if (Object.keys(fieldErrors).length === 0) {
-        setFormError(`Could not add the expense: ${(error as Error).message}`);
+        setFormError(`Could not add the expense to ${account.name}: ${(error as Error).message}`);
       }
     } finally {
       setSaving(false);
@@ -82,6 +83,7 @@ export function ExpenseForm({ accountId, onCreated }: Props) {
               id={name}
               name={name}
               {...input}
+              readOnly={saving} // the form is cleared after saving, so do not accept new input
               className="w-full border border-gray-400 p-2"
               aria-invalid={name in errors}
               aria-describedby={`${name}-error`}

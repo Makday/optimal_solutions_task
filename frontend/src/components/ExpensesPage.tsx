@@ -5,12 +5,16 @@ import { startTransition, useEffect, useOptimistic, useState } from "react";
 
 import { getAccounts, type Account } from "@/api/accounts";
 import { AccountExpenses } from "@/components/AccountExpenses";
+import { ExpenseForm } from "@/components/ExpenseForm";
+import { Spinner } from "@/components/Spinner";
 
 export function ExpensesPage() {
   const router = useRouter();
   const accountParam = useSearchParams().get("account");
   const [accounts, setAccounts] = useState<Account[] | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [reloadCount, setReloadCount] = useState(0); // changing it loads the expenses again
+  const [deleteError, setDeleteError] = useState<string | null>(null);
 
   useEffect(() => {
     getAccounts()
@@ -47,11 +51,28 @@ export function ExpensesPage() {
           ))}
         </select>
       </label>
+      {!accounts && !error && <Spinner label="Loading accounts..." />}
       {error && <p role="alert">Could not load accounts: {error}</p>}
       {accounts && accountParam && !account && (
         <p role="alert">Account not found. Please select one from the list.</p>
       )}
-      {account && <AccountExpenses key={account.id} accountId={account.id} />}
+      {account && (
+        <>
+          {/* The form has no key and the delete error lives here, so both survive an account switch. */}
+          <ExpenseForm account={account} onCreated={() => setReloadCount((count) => count + 1)} />
+          {deleteError && (
+            <p role="alert" className="text-red-700">
+              {deleteError}
+            </p>
+          )}
+          <AccountExpenses
+            key={account.id}
+            account={account}
+            reloadCount={reloadCount}
+            onDeleteError={setDeleteError}
+          />
+        </>
+      )}
     </main>
   );
 }

@@ -1,17 +1,21 @@
 import { useEffect, useState } from "react";
 
+import type { Account } from "@/api/accounts";
 import { deleteExpense, getExpenses, type Expense } from "@/api/expenses";
-import { ExpenseForm } from "@/components/ExpenseForm";
 import { ExpenseTable } from "@/components/ExpenseTable";
+import { Spinner } from "@/components/Spinner";
 
-import styles from "./AccountExpenses.module.css";
+type Props = {
+  account: Account;
+  reloadCount: number;
+  onDeleteError: (message: string | null) => void;
+};
 
-export function AccountExpenses({ accountId }: { accountId: number }) {
+export function AccountExpenses({ account, reloadCount, onDeleteError }: Props) {
+  const accountId = account.id;
   const [expenses, setExpenses] = useState<Expense[] | null>(null); // null = still loading
   const [error, setError] = useState<string | null>(null);
-  const [reloadCount, setReloadCount] = useState(0); // changing it loads the list again
   const [deletedIds, setDeletedIds] = useState<number[]>([]); // hidden before the API answers
-  const [deleteError, setDeleteError] = useState<string | null>(null);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -27,13 +31,15 @@ export function AccountExpenses({ accountId }: { accountId: number }) {
   }, [accountId, reloadCount]);
 
   async function handleDelete({ id, vendor }: Expense) {
-    setDeleteError(null);
+    onDeleteError(null);
     setDeletedIds((ids) => [...ids, id]);
     try {
       await deleteExpense(accountId, id);
     } catch (error) {
       setDeletedIds((ids) => ids.filter((deletedId) => deletedId !== id)); // show it again
-      setDeleteError(`Could not delete "${vendor}": ${(error as Error).message}`);
+      onDeleteError(
+        `Could not delete "${vendor}" from ${account.name}: ${(error as Error).message}`,
+      );
     }
   }
 
@@ -41,18 +47,12 @@ export function AccountExpenses({ accountId }: { accountId: number }) {
 
   return (
     <>
-      <ExpenseForm accountId={accountId} onCreated={() => setReloadCount((count) => count + 1)} />
       {error ? (
         <p role="alert">Could not load expenses: {error}</p>
       ) : (
         <>
-          {deleteError && (
-            <p role="alert" className="text-red-700">
-              {deleteError}
-            </p>
-          )}
           <ExpenseTable expenses={visibleExpenses ?? []} onDelete={handleDelete} />
-          {!expenses && <p className={styles.loading}>Loading expenses...</p>}
+          {!expenses && <Spinner label="Loading expenses..." />}
           {visibleExpenses?.length === 0 && <p>No expenses yet.</p>}
         </>
       )}

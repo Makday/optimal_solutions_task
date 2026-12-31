@@ -1,5 +1,5 @@
 /* Appears only after 300 ms, so fast responses do not cause a flash. */
-.loading {
+.spinner {
   animation: appear 0s 300ms both;
 }
 
